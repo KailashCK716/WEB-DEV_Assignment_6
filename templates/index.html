@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Manager</title>
+</head>
+
+<body>
+
+<h2>Contact Management System</h2>
+
+<h3>Add Contact</h3>
+<form action="/add" method="POST">
+Name: <input type="text" name="name" required>
+Phone: <input type="text" name="phone" required>
+<button type="submit">Add</button>
+</form>
+
+<h3>Contact List</h3>
+
+<table border="1">
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Rename</th>
+<th>Delete</th>
+</tr>
+
+{% for contact in contacts %}
+<tr>
+<td>{{ contact['name'] }}</td>
+<td>{{ contact['phone'] }}</td>
+
+<td>
+<form action="/rename/{{ contact['id'] }}" method="POST">
+<input type="text" name="new_name" placeholder="New Name">
+<button type="submit">Rename</button>
+</form>
+</td>
+
+<td>
+<a href="/delete/{{ contact['id'] }}">Delete</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
